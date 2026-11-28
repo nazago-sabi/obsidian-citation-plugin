@@ -63,23 +63,12 @@ export default class CitationPlugin extends Plugin {
     'Unable to access literature note. Please check that the literature note folder exists, or update the Citations plugin settings.',
   );
 
-  /**
-   * The editor of the active note. Uses the current Obsidian API first and
-   * falls back to the legacy CodeMirror 5 shim for older app versions.
-   */
   get editor(): CodeMirror.Editor {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const workspace = this.app.workspace as any;
-    const activeEditor = workspace.activeEditor?.editor;
-    if (activeEditor) return activeEditor;
+    const view = this.app.workspace.activeLeaf.view;
+    if (!(view instanceof MarkdownView)) return null;
 
-    const view = this.app.workspace.getActiveViewOfType(MarkdownView);
-    if (!view) return null;
-
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const legacy = (view as any).editor;
-    if (legacy) return legacy;
-    return (view.sourceMode as MarkdownSourceView)?.cmEditor ?? null;
+    const sourceView = view.sourceMode;
+    return (sourceView as MarkdownSourceView).cmEditor;
   }
 
   async loadSettings(): Promise<void> {
@@ -147,6 +136,7 @@ export default class CitationPlugin extends Plugin {
     this.addCommand({
       id: 'open-literature-note',
       name: 'Open literature note',
+      hotkeys: [{ modifiers: ['Ctrl', 'Shift'], key: 'o' }],
       callback: () => {
         const modal = new OpenNoteModal(this.app, this);
         modal.open();
@@ -156,6 +146,7 @@ export default class CitationPlugin extends Plugin {
     this.addCommand({
       id: 'update-bib-data',
       name: 'Refresh citation database',
+      hotkeys: [{ modifiers: ['Ctrl', 'Shift'], key: 'r' }],
       callback: () => {
         this.loadLibrary();
       },
@@ -164,6 +155,7 @@ export default class CitationPlugin extends Plugin {
     this.addCommand({
       id: 'insert-citation',
       name: 'Insert literature note link',
+      hotkeys: [{ modifiers: ['Ctrl', 'Shift'], key: 'e' }],
       callback: () => {
         const modal = new InsertNoteLinkModal(this.app, this);
         modal.open();

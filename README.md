@@ -1,13 +1,4 @@
-# Citations v2
-
-A maintained fork of [obsidian-citation-plugin](https://github.com/hans/obsidian-citation-plugin) by Jon Gauthier, which no longer loads in current Obsidian versions. This fork keeps the same features and settings format.
-
-Changes from Citations 0.4.5:
-
-- Builds to ES2018 so the plugin loads again in Obsidian 1.15 and later (fix by Alexander Cai, upstream PR #289).
-- Uses the current editor API, with a fallback to the legacy one.
-- No default hotkeys: assign your own in Settings → Hotkeys.
-- New plugin ID `citations-v2`. To keep your settings, copy `data.json` from `.obsidian/plugins/obsidian-citation-plugin/` to `.obsidian/plugins/citations-v2/` and disable the original plugin.
+# obsidian-citation-plugin
 
 This plugin for [Obsidian](https://obsidian.md) integrates your academic reference manager with the Obsidian editing experience.
 
@@ -17,7 +8,7 @@ The plugin supports reading bibliographies in [BibTeX / BibLaTeX `.bib` format][
 
 ## Setup
 
-You can install this plugin via the Obsidian "Third-party plugin interface." It requires Obsidian 1.4.0 or higher.
+You can install this plugin via the Obsidian "Third-party plugin interface." It requires Obsidian 0.9.20 or higher.
 
 Once the plugin is installed, you must provide it with a bibliography file:
 
@@ -33,8 +24,8 @@ Now open the Obsidian preferences and view the "Citations" tab. Paste the path t
 
 The plugin offers four simple features at the moment:
 
-1. **Open literature note** (no hotkey by default): automatically create or open a literature note for a particular reference. The title, folder, and initial content of the note can be configured in the plugin settings.
-2. **Insert literature note reference** (no hotkey by default): insert a link to the literature note corresponding to a particular reference.
+1. **Open literature note** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd>): automatically create or open a literature note for a particular reference. The title, folder, and initial content of the note can be configured in the plugin settings.
+2. **Insert literature note reference** (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>): insert a link to the literature note corresponding to a particular reference.
 3. **Insert literature note content in the current pane** (no hotkey by default): insert content describing a particular reference into the current pane. (This can be useful for updating literature notes you already have but which are missing reference information.)
 4. **Insert Markdown citation** (no hotkey by default): insert a [Pandoc-style citation][3] for a particular reference. (The exact format of the citation can be configured in the plugin settings.)
 
