@@ -1,10 +1,10 @@
 {
-	"id": "obsidian-citation-plugin",
-	"name": "Citations",
-	"version": "0.4.5",
-	"minAppVersion": "0.9.20",
-	"description": "Automatically search and insert citations from a Zotero library",
-	"author": "Jon Gauthier",
-	"authorUrl": "http://foldl.me",
+	"id": "citations-v2",
+	"name": "Citations v2",
+	"version": "0.5.0",
+	"minAppVersion": "1.4.0",
+	"description": "Search and insert citations and literature notes from a Zotero or BibLaTeX / CSL-JSON library. Maintained fork of Citations.",
+	"author": "nazago-sabi (original plugin by Jon Gauthier)",
+	"authorUrl": "https://github.com/nazago-sabi/obsidian-citation-plugin",
 	"isDesktopOnly": true
 }
